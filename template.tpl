@@ -76,7 +76,7 @@ ___TEMPLATE_PARAMETERS___
     "type": "TEXT",
     "name": "endpointBaseUrl",
     "displayName": "Endpoint Base URL",
-    "help": "Where Nesqly lives: https://nesqly.com. A same-origin proxy (/_nq or https://www.example.com/_nq) works only with a copy of this template whose permissions allow that address.",
+    "help": "Where Nesqly lives: https://nesqly.com. This template loads Nesqly from that address only.",
     "simpleValueType": true,
     "defaultValue": "https://nesqly.com",
     "valueValidators": [
@@ -86,9 +86,9 @@ ___TEMPLATE_PARAMETERS___
       {
         "type": "REGEX",
         "args": [
-          "^(https://nesqly\\.com|(https://[A-Za-z0-9.-]+)?/_nq)/?$"
+          "^https://nesqly\\.com/?$"
         ],
-        "errorMessage": "Use https://nesqly.com, /_nq or https://your-site/_nq."
+        "errorMessage": "Use https://nesqly.com."
       }
     ]
   },
@@ -759,22 +759,6 @@ scenarios:
     });
     runCode(mockData);
     assertApi('injectScript').wasCalled();
-    assertApi('gtmOnSuccess').wasCalled();
-- name: A relative /_nq base stays on the site's own host
-  code: |-
-    mockData.eventMode = 'init';
-    mockData.endpointBaseUrl = '/_nq';
-    mock('injectScript', (url, onSuccess) => {
-      assertThat(url).isEqualTo('https://www.example.com/_nq/v1/script');
-      onSuccess();
-    });
-    mock('callInWindow', (path, config, onSuccess) => {
-      assertThat(config.configUrl).isEqualTo('https://www.example.com/_nq/v1/config');
-      assertThat(config.collectorUrl).isEqualTo('https://www.example.com/_nq/v1/collect');
-      onSuccess();
-      return true;
-    });
-    runCode(mockData);
     assertApi('gtmOnSuccess').wasCalled();
 - name: GTM Preview marks events as test traffic
   code: |-

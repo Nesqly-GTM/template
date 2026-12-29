@@ -27,11 +27,14 @@ file), do not add this template again: the tracker would run twice.
 ## Consent
 
 The tag always waits for `analytics_storage` to be granted and loads nothing before that. This
-public version has no setting to skip the wait. (Nesqly's own GTM connection and import file follow
-each site's consent mode in Nesqly instead.)
+holds only when Consent Mode is configured on the site: without Consent Mode, GTM treats
+`analytics_storage` as granted and the tag starts immediately. This public version has no setting to
+skip the wait. (Nesqly's own GTM connection and import file follow each site's consent mode in
+Nesqly instead.)
 
-The tag loads Nesqly's tracker from `https://nesqly.com` only. Sites that serve Nesqly through a
-same-origin proxy (`/_nq`) install with Nesqly's GTM connection or import file, not this template.
+The tag loads Nesqly's tracker from `https://nesqly.com` only, and its Endpoint Base URL field
+accepts no other address. Sites that serve Nesqly through a same-origin proxy (`/_nq`) install with
+Nesqly's GTM connection or import file, not this template.
 
 ## Permissions
 
