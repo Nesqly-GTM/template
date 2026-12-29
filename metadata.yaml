@@ -4,5 +4,5 @@ documentation: "https://nesqly.com/help/install-tracking-script"
 versions:
   # The commit of this repository that contains this release's template.tpl
   # (full 40-character SHA).
-  - sha: bd75f931e182ad5ee8b5c4b3141820a4ed3cd7db
+  - sha: 194ad958c8fc7fe614534b8f3918f49d909ab0bb
     changeNotes: Initial release.
