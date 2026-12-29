@@ -2,7 +2,7 @@
 homepage: "https://nesqly.com"
 documentation: "https://nesqly.com/help/install-tracking-script"
 versions:
-  # The commit of this repository that contains template.tpl. It exists only
-  # after the first commit: replace it then (full 40-character SHA).
-  - sha: REPLACE_WITH_GALLERY_COMMIT_SHA
+  # The commit of this repository that contains this release's template.tpl
+  # (full 40-character SHA).
+  - sha: bd75f931e182ad5ee8b5c4b3141820a4ed3cd7db
     changeNotes: Initial release.
